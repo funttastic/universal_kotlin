@@ -1,0 +1,22 @@
+import com.company.team.project.universal.UniversalArtifactKind
+import com.company.team.project.universal.UniversalModule
+import com.company.team.project.universal.UniversalPlatform
+
+plugins {
+	id("com.company.team.project.universal.kotlin-multiplatform")
+}
+
+universal {
+	module = UniversalModule.applicationMobileNativeAppleIos
+	artifactKind = UniversalArtifactKind.APPLE_FRAMEWORK
+	appleFrameworkBaseName = "UniversalKotlinIos"
+	description = "Universal Kotlin framework embedded by an iOS application shell."
+	platforms(UniversalPlatform.ios)
+
+	dependsOn(
+		UniversalModule.commonSingleSource,
+		UniversalModule.commonMultipleSources,
+		UniversalModule.librarySingleSource,
+		UniversalModule.libraryMultipleSources,
+	)
+}

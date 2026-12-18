@@ -2,84 +2,25 @@
 
 ## Application -> Browser -> JavaScript -> SPA -> React
 
-Module with a React with Webpack application.
+Module with a single page browser application written in JavaScript with React. The root component renders the
+hierarchy reused by the module with the same markup and style sheet used by every browser output of the project.
 
-It uses the common modules as dependencies.
-
-<!--
-## Screenshot
-
-## Architecture
-
-### Targets
-
-### Source Sets
--->
-
-## Setting Up
+## Building and testing
 
 ```bash
-export enabledModules="application-browser-js-spa-react"
-```
-
-## Building
-
-```bash
-./gradlew :application-browser-js-spa-react:build
-```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew build
-```
-
-## Testing
-
-```bash
-./gradlew :application-browser-js-spa-react:check
-```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew check
+./gradlew :application-browser-js-spa-react:universalVerify
 ```
 
 ## Running
 
-Start Webpack development server:
-
 ```bash
-./gradlew :application-browser-js-spa-react:run
+./gradlew :application-browser-js-spa-react:jsBrowserDevelopmentRun
+
+# or serve the distribution
+./gradlew :application-browser-js-spa-react:jsBrowserDistribution
+python3 -m http.server 10002 --directory application/browser/js/spa/react/build/dist/js/productionExecutable
 ```
 
-or in a simplified way (can run more tasks):
+## Tests
 
-```bash
-./gradlew run
-```
-
-Checking the application:
-
-Go to the url provided after running the `run` command. The default one is:
-
-- [http://localhost:3101/](http://localhost:3101/)
-
-The output should be similar to this one:
-
-```bash
-[com.company.team.project.common.multiple_sources.js, com.company.team.project.common.single_source.js.common, com.company.team.project.application.browser.js.spa.react]
-```
-
-Stop Webpack development server:
-
-```bash
-./gradlew :application-browser-js-spa-react:stop
-```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew stop
-```
+The tests of the module run in the browser (`jsBrowserTest`).

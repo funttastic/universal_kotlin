@@ -1,0 +1,89 @@
+digraph universal {
+	rankdir = LR
+	node [shape = box, style = rounded, fontname = "Helvetica"]
+
+	"root" [label = "Universal Kotlin", color = "#90A4AE"]
+	"common" [label = "Common", color = "#90A4AE"]
+	"common-core" [label = "Common → Core", color = "#00C853"]
+	"common-single-source" [label = "Common → Single Source", color = "#00C853"]
+	"common-multiple-sources" [label = "Common → Multiple Sources", color = "#00C853"]
+	"library" [label = "Library", color = "#90A4AE"]
+	"library-single-source" [label = "Library → Single Source", color = "#00C853"]
+	"library-multiple-sources" [label = "Library → Multiple Sources", color = "#00C853"]
+	"application" [label = "Application", color = "#90A4AE"]
+	"application-backend" [label = "Application → Backend", color = "#90A4AE"]
+	"application-backend-jvm" [label = "Application → Backend → Jvm", color = "#90A4AE"]
+	"application-backend-jvm-spring-boot" [label = "Application → Backend → Jvm → Spring Boot", color = "#00C853"]
+	"application-browser" [label = "Application → Browser", color = "#90A4AE"]
+	"application-browser-js" [label = "Application → Browser → Js", color = "#90A4AE"]
+	"application-browser-js-vanilla" [label = "Application → Browser → Js → Vanilla", color = "#00C853"]
+	"application-browser-js-spa" [label = "Application → Browser → Js → Spa", color = "#90A4AE"]
+	"application-browser-js-spa-react" [label = "Application → Browser → Js → Spa → React", color = "#00C853"]
+	"application-browser-webassembly" [label = "Application → Browser → Webassembly", color = "#90A4AE"]
+	"application-browser-webassembly-wasm-js" [label = "Application → Browser → Webassembly → Wasm Js", color = "#00C853"]
+	"application-desktop" [label = "Application → Desktop", color = "#90A4AE"]
+	"application-desktop-jvm" [label = "Application → Desktop → Jvm", color = "#90A4AE"]
+	"application-desktop-jvm-javafx" [label = "Application → Desktop → Jvm → Javafx", color = "#00C853"]
+	"application-mobile" [label = "Application → Mobile", color = "#90A4AE"]
+	"application-mobile-jvm" [label = "Application → Mobile → Jvm", color = "#90A4AE"]
+	"application-mobile-jvm-android" [label = "Application → Mobile → Jvm → Android", color = "#00C853"]
+	"application-mobile-native" [label = "Application → Mobile → Native", color = "#90A4AE"]
+	"application-mobile-native-apple" [label = "Application → Mobile → Native → Apple", color = "#90A4AE"]
+	"application-mobile-native-apple-ios" [label = "Application → Mobile → Native → Apple → Ios", color = "#00C853"]
+	"application-script" [label = "Application → Script", color = "#90A4AE"]
+	"application-script-jvm" [label = "Application → Script → Jvm", color = "#90A4AE"]
+	"application-script-jvm-script" [label = "Application → Script → Jvm → Script", color = "#00C853"]
+	"application-television" [label = "Application → Television", color = "#90A4AE"]
+	"application-television-native" [label = "Application → Television → Native", color = "#90A4AE"]
+	"application-television-native-apple" [label = "Application → Television → Native → Apple", color = "#90A4AE"]
+	"application-television-native-apple-tvos" [label = "Application → Television → Native → Apple → Tvos", color = "#00C853"]
+	"application-terminal" [label = "Application → Terminal", color = "#90A4AE"]
+	"application-terminal-jvm" [label = "Application → Terminal → Jvm", color = "#90A4AE"]
+	"application-terminal-jvm-terminal" [label = "Application → Terminal → Jvm → Terminal", color = "#00C853"]
+	"application-watch" [label = "Application → Watch", color = "#90A4AE"]
+	"application-watch-native" [label = "Application → Watch → Native", color = "#90A4AE"]
+	"application-watch-native-apple" [label = "Application → Watch → Native → Apple", color = "#90A4AE"]
+	"application-watch-native-apple-watchos" [label = "Application → Watch → Native → Apple → Watchos", color = "#00C853"]
+
+	"root" -> "common"
+	"common" -> "common-core"
+	"common" -> "common-single-source"
+	"common" -> "common-multiple-sources"
+	"root" -> "library"
+	"library" -> "library-single-source"
+	"library" -> "library-multiple-sources"
+	"root" -> "application"
+	"application" -> "application-backend"
+	"application-backend" -> "application-backend-jvm"
+	"application-backend-jvm" -> "application-backend-jvm-spring-boot"
+	"application" -> "application-browser"
+	"application-browser" -> "application-browser-js"
+	"application-browser-js" -> "application-browser-js-vanilla"
+	"application-browser-js" -> "application-browser-js-spa"
+	"application-browser-js-spa" -> "application-browser-js-spa-react"
+	"application-browser" -> "application-browser-webassembly"
+	"application-browser-webassembly" -> "application-browser-webassembly-wasm-js"
+	"application" -> "application-desktop"
+	"application-desktop" -> "application-desktop-jvm"
+	"application-desktop-jvm" -> "application-desktop-jvm-javafx"
+	"application" -> "application-mobile"
+	"application-mobile" -> "application-mobile-jvm"
+	"application-mobile-jvm" -> "application-mobile-jvm-android"
+	"application-mobile" -> "application-mobile-native"
+	"application-mobile-native" -> "application-mobile-native-apple"
+	"application-mobile-native-apple" -> "application-mobile-native-apple-ios"
+	"application" -> "application-script"
+	"application-script" -> "application-script-jvm"
+	"application-script-jvm" -> "application-script-jvm-script"
+	"application" -> "application-television"
+	"application-television" -> "application-television-native"
+	"application-television-native" -> "application-television-native-apple"
+	"application-television-native-apple" -> "application-television-native-apple-tvos"
+	"application" -> "application-terminal"
+	"application-terminal" -> "application-terminal-jvm"
+	"application-terminal-jvm" -> "application-terminal-jvm-terminal"
+	"application" -> "application-watch"
+	"application-watch" -> "application-watch-native"
+	"application-watch-native" -> "application-watch-native-apple"
+	"application-watch-native-apple" -> "application-watch-native-apple-watchos"
+}

@@ -1,38 +1,26 @@
 package com.company.team.project.common.multiple_sources.jvm
 
-import com.company.team.project.common.multiple_sources.common.formatOutput
+import com.company.team.project.common.core.UniversalExampleNode
+import com.company.team.project.common.core.formatOutput
 
 /**
+ * Node of the universal hierarchy contributed by the jvm of the common multiple_sources module.
  *
+ * It reuses the hierarchy of `com.company.team.project.common.multiple_sources.common`.
  */
-val exampleValue = formatOutput(exampleFunction())
+object ExampleObject : UniversalExampleNode(
+	exampleIdentifier = "com.company.team.project.common.multiple_sources.jvm",
+	parents = listOf(
+		com.company.team.project.common.multiple_sources.common.ExampleObject,
+	),
+)
 
 /**
- *
+ * Identifiers of the hierarchy reused by this node.
  */
-fun exampleFunction(): Set<String> {
-	return ExampleObject.exampleMethod()
-}
+fun exampleFunction(): Set<String> = ExampleObject.exampleIdentifiers()
 
 /**
- *
+ * Message printed by the jvm of the common multiple_sources module.
  */
-object ExampleObject {
-
-	/**
-	 *
-	 */
-	private const val exampleProperty = "com.company.team.project.common.multiple_sources.jvm"
-
-	/**
-	 *
-	 */
-	fun exampleMethod(): Set<String> {
-		val output = mutableSetOf<String>()
-
-		output.addAll(com.company.team.project.common.multiple_sources.common.exampleFunction())
-		output.add(exampleProperty)
-
-		return output
-	}
-}
+val exampleValue: String = formatOutput(exampleFunction())

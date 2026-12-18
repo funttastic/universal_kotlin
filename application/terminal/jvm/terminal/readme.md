@@ -2,72 +2,21 @@
 
 ## Application -> Terminal -> JVM -> Terminal
 
-Module with a terminal/cli application.
+Module with a terminal application of the Java Virtual Machine. It prints the hierarchy reused by the module as a
+banner centered for the width of the terminal, reported by JLine.
 
-It uses the common modules as dependencies.
-
-<!--
-## Screenshot
-
-## Architecture
-
-### Targets
-
-### Source Sets
--->
-
-## Setting Up
+## Building and testing
 
 ```bash
-export enabledModules="application-terminal-jvm-terminal"
-```
-
-## Building
-
-```bash
-./gradlew :application-terminal-jvm-terminal:build
-```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew build
-```
-
-## Testing
-
-```bash
-./gradlew :application-terminal-jvm-terminal:check
-```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew check
+./gradlew :application-terminal-jvm-terminal:universalVerify
 ```
 
 ## Running
 
-Create a fatJar with:
-
 ```bash
-./gradlew :application-terminal-jvm-terminal:shadowJar
+./gradlew :application-terminal-jvm-terminal:run
 ```
 
-or in a simplified way (can run more tasks):
+## Tests
 
-```bash
-./gradlew shadowJar
-```
-
-Run the fatJar with:
-
-```bash
-java -jar application/terminal/jvm/terminal/build/libs/application-terminal-jvm-terminal-0.0.1-all.jar
-```
-
-The output should be similar to this one:
-
-```bash
-[com.company.team.project.common.multiple_sources.jvm, com.company.team.project.common.single_source.common, com.company.team.project.common.single_source.jvm.common, package com.company.team.project.application.terminal.jvm.terminal]
-```
+`ExampleTests` checks the hierarchy reused by the module.

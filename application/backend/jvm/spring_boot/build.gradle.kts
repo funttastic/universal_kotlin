@@ -1,64 +1,26 @@
-import com.company.team.project.dsl.model.enum_.*
-import com.company.team.project.dsl.model.extension.*
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import com.company.team.project.universal.UniversalModule
 
 plugins {
-	id("org.springframework.boot")
-	id("io.spring.dependency-management")
-	kotlin("multiplatform")
-	kotlin("plugin.spring")
+	id("com.company.team.project.universal.kotlin-jvm")
+	alias(libs.plugins.kotlin.spring)
+	alias(libs.plugins.spring.boot)
 }
 
-java.sourceCompatibility = JavaVersion.VERSION_1_8
-
-kotlin {
-	jvm(TargetEnum.`application-backend-jvm-spring_boot@jvm`) {
-		withJava()
-	}
-
-//	jvm {
-//		withJava()
-//	}
-
-	sourceSets {
-		configureSourceSet(SourceSetEnum.`application-backend-jvm-spring_boot@jvm@main`) {
-			kotlin.setSrcDir("src/main/kotlin")
-			resources.setSrcDir("src/main/resources")
-
-			dependencies {
-				implementation(kotlin("stdlib-common"))
-				implementation(kotlin("stdlib"))
-				implementation(kotlin("stdlib-jdk8"))
-				implementation(kotlin("reflect"))
-
-				// Workaround to solve a problem trying to download an nonexistent dependency: org.apache.logging.log4j:log4j-api:0.0.1
-				implementation("org.apache.logging.log4j:log4j-api:2.11.2")
-
-				implementation("org.springframework.boot:spring-boot-starter")
-				implementation("org.springframework.boot:spring-boot-starter-web")
-				implementation("org.springframework.boot:spring-boot-starter-actuator")
-			}
-		}
-
-		configureSourceSet(SourceSetEnum.`application-backend-jvm-spring_boot@jvm@test`) {
-			kotlin.setSrcDir("src/test/kotlin")
-			resources.setSrcDir("src/test/resources")
-
-			dependencies {
-				implementation(kotlin("test-common"))
-				implementation(kotlin("test-annotations-common"))
-				implementation(kotlin("test"))
-				implementation(kotlin("test-junit"))
-
-				implementation("org.springframework.boot:spring-boot-starter-test")
-			}
-		}
-	}
+universal {
+	module = UniversalModule.applicationBackendJvmSpringBoot
+	description = "Universal Kotlin backend application executed by the Java Virtual Machine with Spring Boot."
+	mainClass = "com.company.team.project.application.backend.jvm.spring_boot.ApplicationKt"
+	dependsOn(
+		UniversalModule.commonCore,
+		UniversalModule.commonSingleSource,
+		UniversalModule.commonMultipleSources,
+		UniversalModule.librarySingleSource,
+		UniversalModule.libraryMultipleSources,
+	)
 }
 
-tasks.withType<KotlinCompile> {
-	kotlinOptions {
-		jvmTarget = "1.8"
-		freeCompilerArgs = listOf("-Xjsr305=strict")
-	}
+dependencies {
+	implementation(platform(libs.spring.boot.bom))
+	implementation(libs.spring.boot.starter.web)
+	testImplementation(libs.spring.boot.starter.test)
 }

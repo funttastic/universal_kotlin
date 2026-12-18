@@ -1,35 +1,23 @@
 package com.company.team.project.common.single_source.common
 
-/**
- *
- */
-val exampleValue = formatOutput(exampleFunction())
+import com.company.team.project.common.core.UniversalExampleNode
+import com.company.team.project.common.core.formatOutput
 
 /**
+ * Node of the universal hierarchy contributed by the common of the common single_source module.
  *
+ * It is the base of the hierarchy of the module.
  */
-fun exampleFunction(): Set<String> {
-	return ExampleObject.exampleMethod()
-}
+object ExampleObject : UniversalExampleNode(
+	exampleIdentifier = "com.company.team.project.common.single_source.common",
+)
 
 /**
- *
+ * Identifiers of the hierarchy reused by this node.
  */
-object ExampleObject {
+fun exampleFunction(): Set<String> = ExampleObject.exampleIdentifiers()
 
-	/**
-	 *
-	 */
-	private const val exampleProperty = "com.company.team.project.common.single_source.common"
-
-	/**
-	 *
-	 */
-	fun exampleMethod(): Set<String> {
-		val output = mutableSetOf<String>()
-
-		output.add(exampleProperty)
-
-		return output
-	}
-}
+/**
+ * Message printed by the common of the common single_source module.
+ */
+val exampleValue: String = formatOutput(exampleFunction())

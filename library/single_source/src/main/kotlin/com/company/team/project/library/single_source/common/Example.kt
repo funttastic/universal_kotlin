@@ -1,39 +1,27 @@
 package com.company.team.project.library.single_source.common
 
-import com.company.team.project.common.single_source.common.formatOutput
+import com.company.team.project.common.core.UniversalExampleNode
+import com.company.team.project.common.core.formatOutput
 
 /**
+ * Node of the universal hierarchy contributed by the common of the library single_source module.
  *
+ * It reuses the hierarchy of `com.company.team.project.common.single_source.common`, `com.company.team.project.common.multiple_sources.common`.
  */
-val exampleValue = formatOutput(exampleFunction())
+object ExampleObject : UniversalExampleNode(
+	exampleIdentifier = "com.company.team.project.library.single_source.common",
+	parents = listOf(
+		com.company.team.project.common.single_source.common.ExampleObject,
+		com.company.team.project.common.multiple_sources.common.ExampleObject,
+	),
+)
 
 /**
- *
+ * Identifiers of the hierarchy reused by this node.
  */
-fun exampleFunction(): Set<String> {
-	return ExampleObject.exampleMethod()
-}
+fun exampleFunction(): Set<String> = ExampleObject.exampleIdentifiers()
 
 /**
- *
+ * Message printed by the common of the library single_source module.
  */
-object ExampleObject {
-
-	/**
-	 *
-	 */
-	private const val exampleProperty = "com.company.team.project.library.single_source.common"
-
-	/**
-	 *
-	 */
-	fun exampleMethod(): Set<String> {
-		val output = mutableSetOf<String>()
-
-		output.addAll(com.company.team.project.common.multiple_sources.common.exampleFunction())
-		output.addAll(com.company.team.project.common.single_source.common.exampleFunction())
-		output.add(exampleProperty)
-
-		return output
-	}
-}
+val exampleValue: String = formatOutput(exampleFunction())

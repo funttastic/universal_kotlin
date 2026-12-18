@@ -9,6 +9,7 @@
 
 **/.idea/
 **/.gradle/
+**/.kotlin/
 **/build/
 **/out/
 *.hprof
@@ -16,5 +17,6 @@ nohup.out
 
 local.properties
 /temporary/
+resources/temporary/
 
 **/*.xcuserdatad/

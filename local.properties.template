@@ -1,16 +1,14 @@
 ## This file must *NOT* be checked into Version Control Systems,
 # as it contains information specific to your local configuration.
 #
-# Location of the SDK. This is only used by Gradle.
-# For customization when using a Version Control System, please read the
-# header note.
-#Fri Feb 22 15:50:21 BRT 2019
-
-# These are the default paths for Mac:
-# sdk.dir=/Users/<username>/Library/Android/sdk
+# Location of the Android Software Development Kit. It is used by the Android Gradle plugin.
+# Copy this file to `local.properties` and uncomment the line of your operating system.
 
 # These are the default paths for Linux:
 # sdk.dir=/home/<username>/Android/Sdk
 
+# These are the default paths for macOS:
+# sdk.dir=/Users/<username>/Library/Android/sdk
+
 # These are the default paths for Windows:
-# sdk.dir=%LOCALAPPDATA%\Android\sdk
+# sdk.dir=C\:\\Users\\<username>\\AppData\\Local\\Android\\Sdk

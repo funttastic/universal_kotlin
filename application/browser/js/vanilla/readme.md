@@ -2,84 +2,25 @@
 
 ## Application -> Browser -> JavaScript -> Vanilla
 
-Module with a Vanilla JavaScript application.
+Module with a browser application written in JavaScript without a user interface framework. It renders the
+hierarchy reused by the module inside the `target` element of the page.
 
-It uses the common modules as dependencies.
-
-<!--
-## Screenshot
-
-## Architecture
-
-### Targets
-
-### Source Sets
--->
-
-## Setting Up
+## Building and testing
 
 ```bash
-export enabledModules="application-browser-js-vanilla"
-```
-
-## Building
-
-```bash
-./gradlew :application-browser-js-vanilla:build
-```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew build
-```
-
-## Testing
-
-```bash
-./gradlew :application-browser-js-vanilla:check
-```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew check
+./gradlew :application-browser-js-vanilla:universalVerify
 ```
 
 ## Running
 
-Start Webpack development server:
-
 ```bash
-./gradlew :application-browser-js-vanilla:run
+./gradlew :application-browser-js-vanilla:jsBrowserDevelopmentRun
+
+# or serve the distribution
+./gradlew :application-browser-js-vanilla:jsBrowserDistribution
+python3 -m http.server 10003 --directory application/browser/js/vanilla/build/dist/js/productionExecutable
 ```
 
-or in a simplified way (can run more tasks):
+## Tests
 
-```bash
-./gradlew run
-```
-
-Checking the application:
-
-Go to the url provided after running the `run` command. The default one is:
-
-- [http://localhost:3101/](http://localhost:3101/)
-
-The output should be similar to this one:
-
-```bash
-[com.company.team.project.common.multiple_sources.js, com.company.team.project.common.single_source.js.common, com.company.team.project.application.browser.js.vanilla]
-```
-
-Stop Webpack development server:
-
-```bash
-./gradlew :application-browser-js-vanilla:stop
-```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew stop
-```
+The tests of the module run in the browser (`jsBrowserTest`).

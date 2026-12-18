@@ -1,70 +1,23 @@
 package com.company.team.project.common.multiple_sources.common
 
-/**
- *
- */
-val exampleValue = formatOutput(exampleFunction())
+import com.company.team.project.common.core.UniversalExampleNode
+import com.company.team.project.common.core.formatOutput
 
 /**
+ * Node of the universal hierarchy contributed by the common of the common multiple_sources module.
  *
+ * It is the base of the hierarchy of the module.
  */
-fun exampleFunction(): Set<String> {
-	return ExampleObject.exampleMethod()
-}
+object ExampleObject : UniversalExampleNode(
+	exampleIdentifier = "com.company.team.project.common.multiple_sources.common",
+)
 
 /**
- *
+ * Identifiers of the hierarchy reused by this node.
  */
-object ExampleObject {
-
-	/**
-	 *
-	 */
-	private const val exampleProperty = "com.company.team.project.common.multiple_sources.common"
-
-	/**
-	 *
-	 */
-	fun exampleMethod(): Set<String> {
-		val output = mutableSetOf<String>()
-
-		output.add(exampleProperty)
-
-		return output
-	}
-}
-
-//fun getPackage(`class`: KClass<*>): String? = `class`.qualifiedName?.replace(".${`class`.simpleName}", "")
+fun exampleFunction(): Set<String> = ExampleObject.exampleIdentifiers()
 
 /**
- *
+ * Message printed by the common of the common multiple_sources module.
  */
-fun formatOutput(input: Collection<String>?, showBanner: Boolean = false): String {
-	val prefix = "com.company.team.project."
-
-	var output = ""
-
-	if (showBanner) {
-		output = """
-		|
-		| _|    _|            _|                                                      _|      _|    _|              _|      _|  _|
-		| _|    _|  _|_|_|        _|      _|    _|_|    _|  _|_|    _|_|_|    _|_|_|  _|      _|  _|      _|_|    _|_|_|_|  _|      _|_|_|
-		| _|    _|  _|    _|  _|  _|      _|  _|_|_|_|  _|_|      _|_|      _|    _|  _|      _|_|      _|    _|    _|      _|  _|  _|    _|
-		| _|    _|  _|    _|  _|    _|  _|    _|        _|            _|_|  _|    _|  _|      _|  _|    _|    _|    _|      _|  _|  _|    _|
-		| _|_|    _|    _|  _|      _|        _|_|_|  _|        _|_|_|      _|_|_|  _|      _|    _|    _|_|        _|_|  _|  _|  _|    _|
-		|
-		|
-		|
-		|                                                        One language to rule them all!
-		|
-		|
-		|
-		""".trimMargin()
-	}
-
-	output += "Modules:\n"
-
-	output += input?.distinct()?.sorted()?.joinToString("\n") { it.removePrefix(prefix) }
-
-	return output
-}
+val exampleValue: String = formatOutput(exampleFunction())

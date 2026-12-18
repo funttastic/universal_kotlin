@@ -1,4 +1,0 @@
-Enable the possibility to enable or disable modules using regex.
-Add tvOS, watchOS and Express modules.
-Example library is not publishing to maven local due error in android native target.
-Vanilla javascript is not accepting hot reload with webpack.

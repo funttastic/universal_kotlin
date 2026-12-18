@@ -5,23 +5,31 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- *
+ * Tests the hierarchy reused by the js family of the library/multiple_sources module.
  */
 class ExampleTests {
 
-	/**
-	 *
-	 */
 	@Test
-	fun shouldHaveTheExpectedAmountOfIncludedModules() {
-		assertEquals(4, exampleFunction().size)
+	fun shouldReuseTheCommonHierarchy() {
+		assertEquals(
+			setOf(
+				"com.company.team.project.common.multiple_sources.common",
+				"com.company.team.project.common.multiple_sources.js",
+				"com.company.team.project.common.single_source.common",
+				"com.company.team.project.common.single_source.js",
+				"com.company.team.project.library.multiple_sources.common",
+				"com.company.team.project.library.multiple_sources.js",
+			),
+			exampleFunction(),
+		)
 	}
 
-	/**
-	 *
-	 */
 	@Test
-	fun checkIfExampleObjectPackageIsOk() {
-		assertTrue(checkExampleObjectPackageAndReturnIt().isNotBlank())
+	fun shouldPrintTheCompleteHierarchy() {
+		val value = exampleValue
+
+		exampleFunction().forEach { identifier ->
+			assertTrue(value.contains(identifier.removePrefix("com.company.team.project.")))
+		}
 	}
 }

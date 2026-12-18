@@ -1,20 +1,14 @@
-package com.company.team.project.application.backend.jvm.spring_boot;
+package com.company.team.project.application.backend.jvm.spring_boot
 
-import org.junit.Test
-import org.junit.runner.RunWith
+import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
-import org.springframework.test.context.junit4.SpringRunner
 
 /**
- *
+ * Tests that the Spring Boot context of the backend application starts.
  */
-@RunWith(SpringRunner::class)
 @SpringBootTest
 class ApplicationTests {
 
-	/**
-	 *
-	 */
 	@Test
 	fun contextLoads() {
 	}

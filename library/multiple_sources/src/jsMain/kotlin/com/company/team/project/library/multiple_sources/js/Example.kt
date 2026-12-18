@@ -1,88 +1,28 @@
 package com.company.team.project.library.multiple_sources.js
 
-import kotlin.reflect.KClass
-import com.company.team.project.common.single_source.common.formatOutput
+import com.company.team.project.common.core.UniversalExampleNode
+import com.company.team.project.common.core.formatOutput
 
 /**
+ * Node of the universal hierarchy contributed by the js of the library multiple_sources module.
  *
+ * It reuses the hierarchy of `com.company.team.project.library.multiple_sources.common`, `com.company.team.project.common.single_source.js`, `com.company.team.project.common.multiple_sources.js`.
  */
-val exampleValue = formatOutput(exampleFunction())
+object ExampleObject : UniversalExampleNode(
+	exampleIdentifier = "com.company.team.project.library.multiple_sources.js",
+	parents = listOf(
+		com.company.team.project.library.multiple_sources.common.ExampleObject,
+		com.company.team.project.common.single_source.js.ExampleObject,
+		com.company.team.project.common.multiple_sources.js.ExampleObject,
+	),
+)
 
 /**
- *
+ * Identifiers of the hierarchy reused by this node.
  */
-fun exampleFunction(): Set<String> {
-	return ExampleObject.exampleMethod()
-}
+fun exampleFunction(): Set<String> = ExampleObject.exampleIdentifiers()
 
 /**
- *
+ * Message printed by the js of the library multiple_sources module.
  */
-object ExampleObject {
-
-	/**
-	 *
-	 */
-	private const val exampleProperty = "com.company.team.project.library.multiple_sources.js"
-
-	/**
-	 *
-	 */
-	fun exampleMethod(): Set<String> {
-		val output = mutableSetOf<String>()
-
-		output.addAll(com.company.team.project.common.multiple_sources.common.exampleFunction())
-		output.addAll(com.company.team.project.common.single_source.common.exampleFunction())
-		output.addAll(com.company.team.project.library.multiple_sources.common.exampleFunction())
-		output.add(exampleProperty)
-
-		return output
-	}
-}
-
-/**
- * The `_` value is where kotlin put the js packages.
- * 	This value is defined both in the test module and in the main module, so they will have
- * 	different values depending on it is being called.
- */
-@JsName("_")
-external val `_`: dynamic
-
-/**
- * Since with Kotlin Js is not possible to extract the package of a class we did this workaround just to check
- * 	if the package is ok.
- */
-fun checkAndReturnPackage(package_: String, class_: KClass<*>): String {
-	if (
-		class_.js.name
-		=== eval("get_js(Kotlin.getKClassFromExpression(_.$package_.${class_.simpleName})).name")
-	) {
-		return package_
-	}
-
-	throw IllegalArgumentException(
-		"""
-    	The package $package_ isn't the correct package for the class $class_.
-    """
-	)
-}
-
-/**
- * Since with Kotlin Js is not possible to extract the package of a class, we did this workaround to check
- * 	if the package is ok and return it. Otherwise this method throws an exception.
- */
-fun checkExampleObjectPackageAndReturnIt(): String {
-	val expectedPackage = "com.company.team.project.library.multiple_sources.js"
-	if (
-		ExampleObject::class.js.name
-		=== `_`.com.company.team.project.library.multiple_sources.js.ExampleObject::class.js.name
-	) {
-		return expectedPackage
-	}
-
-	throw IllegalArgumentException(
-		"""
-    	The "$expectedPackage" isn't the correct package for the class "${ExampleObject::class.simpleName}".
-    """
-	)
-}
+val exampleValue: String = formatOutput(exampleFunction())

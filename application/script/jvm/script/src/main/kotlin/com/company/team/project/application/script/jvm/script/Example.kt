@@ -1,59 +1,29 @@
-@file:DependsOnMaven("org.jline:jline-terminal:3.13.3")
-@file:DependsOnMaven("com.company.team.project:library-multiple_sources-jvm:0.0.1")
-@file:DependsOnMaven("com.company.team.project:library-single_source-jvm:0.0.1")
-
-// Avoid the error "... is compiled by a pre-release version of Kotlin and cannot be loaded by this version of the compiler"
-@file:CompilerOpts("-Xskip-metadata-version-check")
-
 package com.company.team.project.application.script.jvm.script
 
-import DependsOnMaven
-import CompilerOpts
-import com.company.team.project.common.single_source.common.OutputType.TERMINAL
-import com.company.team.project.common.single_source.common.formatOutput
-import org.jline.terminal.TerminalBuilder
+import com.company.team.project.common.core.UniversalExampleNode
+import com.company.team.project.common.core.formatOutput
 
 /**
+ * Node of the universal hierarchy contributed by the application script jvm script.
  *
+ * It reuses the hierarchy of the common and library modules of the Java Virtual Machine.
  */
-fun main() {
-	println(exampleValue)
-}
+object ExampleObject : UniversalExampleNode(
+	exampleIdentifier = "com.company.team.project.application.script.jvm.script",
+	parents = listOf(
+		com.company.team.project.common.single_source.jvm.ExampleObject,
+		com.company.team.project.common.multiple_sources.jvm.ExampleObject,
+		com.company.team.project.library.single_source.jvm.ExampleObject,
+		com.company.team.project.library.multiple_sources.jvm.ExampleObject,
+	),
+)
 
 /**
- *
+ * Identifiers of the hierarchy reused by this node.
  */
-val exampleValue = formatOutput(exampleFunction(), TERMINAL, TerminalBuilder.terminal().width)
+fun exampleFunction(): Set<String> = ExampleObject.exampleIdentifiers()
 
 /**
- *
+ * Message printed by the application script jvm script.
  */
-fun exampleFunction(): Set<String> {
-	return ExampleObject.exampleMethod()
-}
-
-/**
- *
- */
-object ExampleObject {
-
-	/**
-	 *
-	 */
-	private val exampleProperty = ExampleObject::class.java.`package`.name
-
-	/**
-	 *
-	 */
-	fun exampleMethod(): Set<String> {
-		val output = mutableSetOf<String>()
-
-		output.addAll(com.company.team.project.common.multiple_sources.jvm.exampleFunction())
-		output.addAll(com.company.team.project.common.single_source.jvm.common.exampleFunction())
-		output.addAll(com.company.team.project.library.multiple_sources.jvm.exampleFunction())
-		output.addAll(com.company.team.project.library.single_source.jvm.common.exampleFunction())
-		output.add(exampleProperty)
-
-		return output
-	}
-}
+val exampleValue: String = formatOutput(exampleFunction())

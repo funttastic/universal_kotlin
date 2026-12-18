@@ -2,61 +2,30 @@
 
 ## Common -> Single Source
 
-Module with code common to all other modules.
+Common module that uses a single source folder: every platform family lives under `src/main/kotlin` and
+`src/test/kotlin`, in the folder of the family.
 
-This module is so called `single_source` because all code, from all source sets,
-live in the same folder (`src/main` or `src/test` for tests). This is possible
-because all packages are well organized preventing conflicts.
+It is published to the local Maven repository by the `publishToMavenLocal` task and it supports every platform of
+the project: JVM, JavaScript, WebAssembly, Linux, macOS, iOS and MinGW.
 
-Another alternative is to use the `multiple_sources` module, which is the most
-common approach for multiplatform projects.
-
-Note that we still can use the kotlin `expect` declarations with this method,
-but we will need to put the code on a different directory.
-
-<!--
-## Screenshot
-
-## Architecture
-
-### Targets
-
-### Source Sets
--->
-
-## Setting Up
+## Building and testing
 
 ```bash
-export enabledModules="common-single_source"
+./gradlew :common-single-source:universalVerify
 ```
 
-## Building
+## Sources
 
-Usually there's no need to build this module separately since it's used as a
-dependency in other modules. But if you would like to build only this module do:
-
-```bash
-./gradlew :common-single_source:build
 ```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew build
+src/main/kotlin/com/company/team/project/common/single_source/
+	common/    hierarchy of every platform
+	native/    hierarchy of the Kotlin/Native platforms, reusing `common`
+	apple/     hierarchy of the Apple platforms, reusing `native`
+	ios/       hierarchy of iOS, reusing `apple`
+	macos/     hierarchy of macOS, reusing `apple`
+	linux/     hierarchy of Linux, reusing `native`
+	mingw/     hierarchy of MinGW, reusing `native`
+	jvm/       hierarchy of the JVM platform, reusing `common`
+	js/        hierarchy of the JavaScript platform, reusing `common`
+	wasm_js/   hierarchy of the WebAssembly platform, reusing `common`
 ```
-
-## Testing
-
-```bash
-./gradlew :common-single_source:check
-```
-
-or in a simplified way (can run more tasks):
-
-```bash
-./gradlew check
-```
-
-## Running
-
-This module does not run separately, but as a part of other modules.

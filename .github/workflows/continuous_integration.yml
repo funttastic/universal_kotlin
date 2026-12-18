@@ -1,0 +1,39 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches: [development, master]
+  pull_request:
+
+jobs:
+  verify:
+    name: Verify the universal hierarchy on ${{ matrix.operating-system }}
+    runs-on: ${{ matrix.operating-system }}
+    strategy:
+      fail-fast: false
+      matrix:
+        operating-system: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up the Java Development Kit
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up the Android Software Development Kit
+        if: runner.os == 'Linux'
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run every test of every target and build every artifact
+        run: ./gradlew testEverything
+
+      - name: Test every application
+        if: runner.os == 'Linux'
+        run: resources/scripts/test_everything.sh --skip-gradle
