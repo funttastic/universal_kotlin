@@ -1,6 +1,6 @@
 <p align="center">
-	<a href="https://github.com/funttastic/universal-kotlin">
-		<img src="https://raw.githubusercontent.com/funttastic/universal-kotlin/development/resources/design/logo/logo.png" alt="Universal Kotlin Logo" width="180" height="180">
+	<a href="https://github.com/funttastic/universal_kotlin">
+		<img src="https://raw.githubusercontent.com/funttastic/universal_kotlin/production/resources/design/logo/logo.png" alt="Universal Kotlin Logo" width="180" height="180">
 	</a>
 </p>
 

@@ -7,9 +7,9 @@ internal object UniversalPublishing {
 
 	const val projectUrl: String = "https://github.com/funttastic/universal_kotlin"
 
-	const val licenseName: String = "MIT"
+	const val licenseName: String = "Apache License 2.0"
 
-	const val licenseUrl: String = "$projectUrl/blob/master/license.md"
+	const val licenseUrl: String = "$projectUrl/blob/production/license.md"
 
 	const val licenseDistribution: String = "repo"
 
