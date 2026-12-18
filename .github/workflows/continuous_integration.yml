@@ -16,24 +16,35 @@ jobs:
 
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up the Java Development Kit
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
 
       - name: Set up the Android Software Development Kit
         if: runner.os == 'Linux'
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+
+      # The Android module compiles against API level 37, which the Android SDK publishes as
+      # platforms;android-37.0, and uses the build tools 37.0.0.
+      - name: Install the Android packages of the project
+        if: runner.os == 'Linux'
+        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
 
       - name: Set up Chrome
-        uses: browser-actions/setup-chrome@v1
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v2
 
       - name: Run every test of every target and build every artifact
         run: ./gradlew testEverything
 
       - name: Test every application
         if: runner.os == 'Linux'
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: resources/scripts/test_everything.sh --skip-gradle
